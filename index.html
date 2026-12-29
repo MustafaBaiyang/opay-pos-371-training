@@ -7,7 +7,7 @@
 <meta name="description" content="دليل تدريب تفاعلي مبسّط لفريق المبيعات حول تحديثات مكنة OPay إصدار 3.7.1: عرض المكافآت، محفظة ميزة وحاسبة الرسوم، الكود السريع الذكي، وتحسينات السيستم." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="دليل تدريب فريق المبيعات | تحديث مكنة OPay إصدار 3.7.1" />
-<meta property="og:description" content="دليل تفاعلي + فيديو تعريفي مختصر لتحديثات إصدار 3.7.1: عرض المكافآت، محفظة ميزة وحاسبة الرسوم، الكود السريع الذكي، وتحسينات السيستم." />
+<meta property="og:description" content="دليل تدريب تفاعلي مبسّط لتحديثات مكنة OPay إصدار 3.7.1: عرض المكافآت، محفظة ميزة وحاسبة الرسوم، الكود السريع الذكي، وتحسينات السيستم." />
 <meta property="og:locale" content="ar_EG" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1420,7 +1420,6 @@
         <p>دليل عملي ومبسّط يساعدك كمندوب أو مشرف مبيعات على فهم وتوضيح التحديثات الأربعة الجديدة للتجار في دقائق — باستخدام صور حقيقية من شاشة المكنة وحاسبة تفاعلية لرسوم محفظة ميزة.</p>
         <div class="hero-cta-row">
           <a href="#feature-bonus" class="btn-primary">ابدأ التدريب الآن ←</a>
-          <a href="#video-explainer" class="btn-ghost-white">🎬 شاهد الفيديو المختصر (60 ثانية)</a>
         </div>
       </div>
 
@@ -1472,24 +1471,6 @@
       <p>إصلاح الأخطاء التقنية والتوقف المفاجئ للأبلكيشن خاصةً المشكلة المتعلقة بخدمات شحن كروت المياه.</p>
       <span class="pillar-link">عرض تفاصيل التحسين ←</span>
     </a>
-  </section>
-
-  <!-- VIDEO EXPLAINER -->
-  <section class="video-card" id="video-explainer">
-    <div class="video-head">
-      <span class="sec-tag green" style="margin-bottom:0;">🎬 فيديو تعريفي مختصر لفريق المبيعات والتجار</span>
-    </div>
-    <div class="video-frame">
-      <video id="explainerVideo" controls playsinline preload="metadata">
-        <source src="OPay_POS_3.7.1_Explainer_AR.mp4" type="video/mp4" />
-        <source src="OPay_POS_3.7.1_Explainer_AR.webm" type="video/webm" />
-      </video>
-      <div class="video-fallback" id="videoFallback">
-        <div style="font-size:38px;">🎬</div>
-        <strong>الفيديو التعريفي السريع لإصدار 3.7.1</strong>
-        <span style="font-size:13px;opacity:.9;">تأكد من وجود ملف الفيديو <code>OPay_POS_3.7.1_Explainer_AR.mp4</code> في نفس مجلد هذا الدليل.</span>
-      </div>
-    </div>
   </section>
 
   <!-- FEATURE 1: BONUS DISPLAY -->
@@ -1932,16 +1913,6 @@ const IMGS = {
 
 /* ===== PROGRESS TRACKER (NO-OP) ===== */
 function markDoneAuto() {}
-
-/* ===== VIDEO HELPER ===== */
-const vidEl = document.getElementById("explainerVideo");
-vidEl.addEventListener("error", () => {
-  document.getElementById("videoFallback").style.display = "flex";
-});
-function playExplainer() {
-  vidEl.scrollIntoView({ behavior: "smooth", block: "center" });
-  vidEl.play().catch(() => {});
-}
 
 /* ===== FEATURE 1: BONUS STEPPER ===== */
 const bonusData = [
