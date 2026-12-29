@@ -37,7 +37,7 @@
     --shadow: 0 10px 30px rgba(33, 15, 96, 0.07);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
   body {
     margin: 0;
     font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
@@ -45,7 +45,10 @@
     color: var(--text);
     line-height: 1.75;
     direction: rtl;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
   }
+  img, video { max-width: 100%; }
   button, input { font-family: inherit; }
   button { cursor: pointer; }
 
@@ -370,35 +373,37 @@
   .pillar-card p { margin: 0 0 14px; font-size: 14px; color: var(--muted); flex: 1; }
   .pillar-link { font-size: 13px; font-weight: 800; color: var(--opay-green-dark); }
 
-  /* Video Section */
+  /* Video Section - Centered Full-Width Responsive Player */
   .video-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 22px;
-    padding: 26px;
+    padding: 20px;
     box-shadow: var(--shadow);
-    margin-bottom: 36px;
+    margin-bottom: 34px;
   }
-  .video-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 24px;
+  .video-head {
+    display: flex;
     align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
   }
   .video-frame {
-    background: #0F172A;
+    background: #210F60;
     border-radius: 16px;
     overflow: hidden;
     position: relative;
     aspect-ratio: 16 / 9;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+    max-width: 960px;
+    margin: 0 auto;
+    box-shadow: 0 14px 36px rgba(33, 15, 96, 0.18);
   }
   .video-frame video {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
-    background: #0F172A;
+    background: #210F60;
   }
   .video-fallback {
     display: none;
@@ -493,9 +498,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
   }
   .pos-device {
-    width: 310px;
+    width: 100%;
+    max-width: 310px;
     background: #1E242B;
     border-radius: 28px;
     padding: 12px 11px 16px;
@@ -955,8 +962,21 @@
     gap: 28px;
     align-items: start;
   }
+  .mini-3grid {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .shot-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
   .pos-sim-box {
-    width: 330px;
+    width: 100%;
+    max-width: 330px;
     background: #1E242B;
     border-radius: 28px;
     padding: 12px 11px 16px;
@@ -1266,20 +1286,83 @@
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 
-  /* Responsive */
+  /* Responsive — Full Web + Tablet + Mobile Phone Compatibility */
   @media (max-width: 1080px) {
     .pillars { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 960px) {
-    .hero-grid, .video-grid, .walkthrough, .rules-grid, .calc-grid, .sim-grid, .proof-strip {
-      grid-template-columns: 1fr;
+    .topbar-inner {
+      padding: 10px 14px;
+      gap: 10px;
     }
-    .nav-pills { display: none; }
-    .section { padding: 22px 16px; }
-    .hero { padding: 28px 20px; }
+    .nav-pills {
+      display: flex;
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 0 4px;
+      gap: 6px;
+      border-top: 1px solid #F1F5F9;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+    .nav-pills a {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      background: #F5F5F5;
+    }
+    .container { padding: 16px 12px 60px; }
+    .hero-grid, .walkthrough, .rules-grid, .calc-grid, .sim-grid, .proof-strip {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    /* Show POS terminal screen first on mobile so users watch steps live while tapping Next/Prev */
+    .walkthrough .pos-stage { order: -1; }
+    .section { padding: 20px 15px; border-radius: 18px; margin-bottom: 22px; }
+    .hero { padding: 24px 18px; border-radius: 20px; margin-bottom: 22px; }
+    .video-card { padding: 14px; border-radius: 18px; margin-bottom: 22px; }
+    .flow-tab { min-width: 0; width: 100%; }
   }
   @media (max-width: 600px) {
-    .pillars { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr; gap: 12px; }
+    .pillar-card { padding: 18px 16px; }
+    .brand-meta strong { font-size: 13px; }
+    .brand-meta span { font-size: 10.5px; }
+    .opay-logo svg { height: 26px; }
+    .hero-brand-logo svg { height: 30px; }
+    .hero h1 { font-size: 24px; }
+    .hero p { font-size: 14px; }
+    .hero-cta-row { flex-direction: column; }
+    .hero-cta-row a { width: 100%; justify-content: center; min-height: 46px; }
+    .hero-kpi-box { padding: 16px; }
+    .section-head { padding-bottom: 14px; margin-bottom: 18px; }
+    .section-head h2 { font-size: 20px; }
+    .formula-banner { padding: 16px 14px; }
+    .formula-eq { font-size: 15px; gap: 7px; }
+    .formula-chip { padding: 6px 11px; }
+    .calc-box { padding: 16px 14px; }
+    .seg-switch { width: 100%; }
+    .seg-switch button { flex: 1; padding: 9px 8px; font-size: 12px; }
+    .amount-field input { font-size: 20px; }
+    .calc-row { font-size: 13px; }
+    .calc-row.highlight { font-size: 14.5px; }
+    .pos-screen-window { height: 470px; }
+    .pos-sim-screen { height: 450px; }
+    .mini-3grid { grid-template-columns: 1fr; }
+    .shot-strip {
+      grid-template-columns: repeat(3, minmax(210px, 1fr));
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+    }
+    .shot-strip > div { scroll-snap-align: start; }
+    .step-nav-btn { flex: 1; padding: 10px 12px; }
+    .faq-q { font-size: 14px; padding: 13px 14px; }
+    .faq-a { font-size: 13.5px; padding: 13px 14px; }
   }
   @media print {
     .topbar, .hero-cta-row, .done-toggle, .step-controls, .video-card, .btn-outline { display: none !important; }
@@ -1393,24 +1476,18 @@
 
   <!-- VIDEO EXPLAINER -->
   <section class="video-card" id="video-explainer">
-    <div class="video-grid">
-      <div class="video-frame">
-        <video id="explainerVideo" controls playsinline preload="metadata">
-          <source src="OPay_POS_3.7.1_Explainer_AR.mp4" type="video/mp4" />
-          <source src="OPay_POS_3.7.1_Explainer_AR.webm" type="video/webm" />
-        </video>
-        <div class="video-fallback" id="videoFallback">
-          <div style="font-size:38px;">🎬</div>
-          <strong>الفيديو التعريفي السريع لإصدار 3.7.1</strong>
-          <span style="font-size:13px;opacity:.9;">تأكد من وجود ملف الفيديو <code>OPay_POS_3.7.1_Explainer_AR.mp4</code> في نفس مجلد هذا الدليل.</span>
-        </div>
-      </div>
-      <div>
-        <span class="sec-tag green">🎬 فيديو تعريفي مختصر لفريق المبيعات والتجار</span>
-        <h2 style="margin:10px 0 18px;font-size:24px;color:var(--opay-navy);font-weight:900;">شاهد ملخص تحديث 3.7.1 في دقيقة واحدة</h2>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn-primary" onclick="playExplainer()">▶ تشغيل الفيديو الآن</button>
-        </div>
+    <div class="video-head">
+      <span class="sec-tag green" style="margin-bottom:0;">🎬 فيديو تعريفي مختصر لفريق المبيعات والتجار</span>
+    </div>
+    <div class="video-frame">
+      <video id="explainerVideo" controls playsinline preload="metadata">
+        <source src="OPay_POS_3.7.1_Explainer_AR.mp4" type="video/mp4" />
+        <source src="OPay_POS_3.7.1_Explainer_AR.webm" type="video/webm" />
+      </video>
+      <div class="video-fallback" id="videoFallback">
+        <div style="font-size:38px;">🎬</div>
+        <strong>الفيديو التعريفي السريع لإصدار 3.7.1</strong>
+        <span style="font-size:13px;opacity:.9;">تأكد من وجود ملف الفيديو <code>OPay_POS_3.7.1_Explainer_AR.mp4</code> في نفس مجلد هذا الدليل.</span>
       </div>
     </div>
   </section>
@@ -1448,7 +1525,7 @@
           <p>"مع إصدار 3.7.1، قبل ما تشحن رصيدك هتلاقي المكافأة مكتوبة تحت كل طريقة دفع عشان تختار اللي تكسبك أكتر — وكمان هتلاقيها مسجلة قدامك في نتيجة العملية وتفاصيل الطلب عشان تبقى عارف مكسبك بالجنيه والقرش!"</p>
         </div>
 
-        <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+        <div class="mini-3grid">
           <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px;text-align:center;">
             <div style="font-size:20px;">📋</div>
             <strong style="font-size:13px;color:#92400E;">قائمة طرق الدفع</strong>
@@ -1673,7 +1750,7 @@
     <div class="sim-grid">
       <div>
         <h3 style="margin:0 0 12px;font-size:17px;color:var(--opay-navy);font-weight:900;">📸 الشاشات الحقيقية من مكنة OPay (اضغط للتنقل أو التكبير)</h3>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;">
+        <div class="shot-strip">
           <div style="background:#F8FAFC;border:1.5px solid var(--border);border-radius:14px;padding:10px;text-align:center;cursor:zoom-in;" onclick="openLightbox(IMGS.img19, '1. من الرئيسية: اضغط على شريط ابحث عن خدمة في الأعلى')">
             <div style="height:220px;overflow:hidden;border-radius:10px;border:1px solid #CBD5E1;margin-bottom:8px;">
               <img data-img="img19" alt="شريط البحث في الشاشة الرئيسية" style="width:100%;height:calc(100% + 14px);object-fit:cover;margin-top:-14px;" />
